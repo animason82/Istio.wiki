@@ -1,6 +1,6 @@
 참고: https://istio.io/docs/setup/kubernetes/download/
 
-Master Node(k8s-1) 에서 실행
+**Master Node(k8s-1) 에서 실행**
 
 1. Istio 다운로드
 ```
