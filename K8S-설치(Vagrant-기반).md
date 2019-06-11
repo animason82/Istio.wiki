@@ -58,3 +58,20 @@ end
 * Vagrant 실행
 
 ```$ vagrant up ```
+
+# Kubernetes Cluster 설정
+* Kubernetes 에서 사용할 CNI 선택 (Calico CNI 사용: CIDR - 192.168.0.0/16)
+## Master Node 초기화
+* Master Node(k8s-1)에서 수행
+```
+$ vagrant ssh k8s-1
+vagrant$ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=10.254.1.2
+..
+//해당 토큰을 메모장 등에 저장(매번 달라짐): worker node 의 cluster join 시 필요
+  kubeadm join 10.254.1.2:6443 --token cmxit0.uisckv14h06e9kbn --discovery-token-ca-cert-hash sha256:fba804358d3584913dec9a64c457a5c5f7a8787982d0d94e2bbf47be4d502aae
+//
+..
+vagrant$ mkdir -p $HOME/.kube
+vagrant$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+vagrant$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+```
