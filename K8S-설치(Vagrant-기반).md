@@ -56,5 +56,4 @@ end
 ``` 
 
 * Vagrant 실행
-
 ```$ vagrant up ```
