@@ -4,13 +4,13 @@
 
 1. Istio 다운로드
 ```
-vagrant~$ curl -L https://git.io/getLatestIstio | ISTIO_VERSION=1.1.6 sh -
-vagrant~$ cd istio-1.1.6
+vagrant~$ curl -L https://git.io/getLatestIstio | ISTIO_VERSION=1.1.7 sh -
+vagrant~$ cd istio-1.1.7
 vagrant~$ export PATH=$PWD/bin:$PATH
 ```  
 2. Repository 추가
 ```
-vagrant~$ helm repo add istio.io https://storage.googleapis.com/istio-release/releases/1.1.6/charts/
+vagrant~$ helm repo add istio.io https://storage.googleapis.com/istio-release/releases/1.1.7/charts/
 ```
 3. Helm Service Account 생성
 ```
