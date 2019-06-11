@@ -62,9 +62,12 @@ end
 # Kubernetes Cluster 설정
 * Kubernetes 에서 사용할 CNI 선택 (Calico CNI 사용: CIDR - 192.168.0.0/16)
 ## Master Node 초기화
-* Master Node(k8s-1)에서 수행
+* Master Node(k8s-1)로 ssh 접근
+
 ```
 $ vagrant ssh k8s-1
+```
+* 이후 VM 내에서 수행
 vagrant$ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=10.254.1.2
 ..
 //해당 토큰을 메모장 등에 저장(매번 달라짐): worker node 의 cluster join 시 필요
