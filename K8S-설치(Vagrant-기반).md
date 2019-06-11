@@ -69,21 +69,21 @@ $ vagrant ssh k8s-1
 ```
 * 이후 VM 내에서 수행
 ```
-vagrant$ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=10.254.1.2
+vagrant~$ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=10.254.1.2
 ..
 //해당 토큰을 메모장 등에 저장(매번 달라짐): worker node 의 cluster join 시 필요
   kubeadm join 10.254.1.2:6443 --token cmxit0.uisckv14h06e9kbn --discovery-token-ca-cert-hash sha256:fba804358d3584913dec9a64c457a5c5f7a8787982d0d94e2bbf47be4d502aae
 //
 ..
-vagrant$ mkdir -p $HOME/.kube
-vagrant$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
-vagrant$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+vagrant~$ mkdir -p $HOME/.kube
+vagrant~$ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+vagrant~$ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 ```
 ## Worker Node 초기화
 * Worker Node 에서 Cluster join 수행(k8s-2, k8s-3)
 
 ```
-sudo kubeadm join 10.254.1.2:6443 --token cmxit0.uisckv14h06e9kbn --discovery-token-ca-cert-hash sha256:fba804358d3584913dec9a64c457a5c5f7a8787982d0d94e2bbf47be4d502aae
+vagrant~$ sudo kubeadm join 10.254.1.2:6443 --token cmxit0.uisckv14h06e9kbn --discovery-token-ca-cert-hash sha256:fba804358d3584913dec9a64c457a5c5f7a8787982d0d94e2bbf47be4d502aae
 ```
 
 ## Master Node 에서 Cluster Join 확인
@@ -91,15 +91,15 @@ sudo kubeadm join 10.254.1.2:6443 --token cmxit0.uisckv14h06e9kbn --discovery-to
 * 홈 디렉토리에 복사하고 소유자를 변경한 이후에 **KUBECONFIG** 환경변수에 위치를 지정
 
 ```
-vagrant$ sudo cp /etc/kubernetes/admin.conf ./k8s-admin.conf
-vagrant$ sudo chown vagrant:vagrant k8s-admin.conf
-vagrant$ export KUBECONFIG=/home/vagrant/k8s-admin.conf
-vagrant$ echo "export KUBECONFIG=/home/vagrant/k8s-admin.conf" >> .bashrc
+vagrant~$ sudo cp /etc/kubernetes/admin.conf ./k8s-admin.conf
+vagrant~$ sudo chown vagrant:vagrant k8s-admin.conf
+vagrant~$ export KUBECONFIG=/home/vagrant/k8s-admin.conf
+vagrant~$ echo "export KUBECONFIG=/home/vagrant/k8s-admin.conf" >> .bashrc
 ```
 
 * node 상태 확인
 ```
-vagrant$ kubectl get nodes
+vagrant~$ kubectl get nodes
  
 NAME    STATUS     ROLES    AGE     VERSION
 k8s-1   NotReady   master   8m48s   v1.12.2
@@ -110,21 +110,21 @@ k8s-3   NotReady   <none>   2m28s   v1.12.2
 ## Calico CNI 설치
 * **Master Node** 에서 실행
 ```
-vagrant$ kubectl apply -f https://docs.projectcalico.org/v3.3/getting-started/kubernetes/installation/hosted/rbac-kdd.yaml
-vagrant$ kubectl apply -f https://docs.projectcalico.org/v3.3/getting-started/kubernetes/installation/hosted/kubernetes-datastore/calico-networking/1.7/calico.yaml
+vagrant~$ kubectl apply -f https://docs.projectcalico.org/v3.3/getting-started/kubernetes/installation/hosted/rbac-kdd.yaml
+vagrant~$ kubectl apply -f https://docs.projectcalico.org/v3.3/getting-started/kubernetes/installation/hosted/kubernetes-datastore/calico-networking/1.7/calico.yaml
 ```
 
 # Helm 설치
 * Helm 은 kubernetes 의 패키지 관리툴임
 ## Master Node 에서 Helm 설치
 ```
-vagrant$ curl https://raw.githubusercontent.com/helm/helm/master/scripts/get | bash
+vagrant~$ curl https://raw.githubusercontent.com/helm/helm/master/scripts/get | bash
 ```
 
 ## Helm 에서 사용할 service account를 생성
 * helm 디렉토리 생성
 ```
-vagrant$ mkdir helm
+vagrant~$ mkdir helm
 ```
 * 다음과 같이 helm 디렉토리 내에 rbac-config.yaml 파일을 작성
 ```
@@ -152,11 +152,11 @@ subjects:
 * Kubernetes 에 적용 후 Helm 초기화
 
 ```
-vagrant$ kubectl apply -f helm/rbac-config.yaml
+vagrant~$ kubectl apply -f helm/rbac-config.yaml
  
 serviceaccount/tiller created
 clusterrolebinding.rbac.authorization.k8s.io/tiller created
  
-vagrant$ helm init --service-account tiller
-vagrant$ helm repo update
+vagrant~$ helm init --service-account tiller
+vagrant~$ helm repo update
 ```
